@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1426">
+  <title>GrowTech — متابعة المصاريف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08101e;
+      --bg-glow: #0c1d33;
+      --surface: #111e35;
+      --surface-elevated: #162642;
+      --surface-input: #0b1629;
+      --ink: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #8ea2bd;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --teal: #14b8a6;
+      --teal-bright: #2dd4bf;
+      --teal-dark: #0d9488;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --teal-ring: rgba(45, 212, 191, 0.28);
+      --navy-card-top: #152b48;
+      --navy-card-bottom: #0d1c33;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-card: 0 12px 30px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-hero: 0 22px 48px rgba(2, 6, 23, 0.58), 0 0 0 1px rgba(45, 212, 191, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --shadow-fab: 0 12px 30px rgba(13, 148, 136, 0.45), 0 4px 12px rgba(2, 6, 23, 0.45);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 18% -6%, rgba(20, 184, 166, 0.16), transparent 44%),
+        radial-gradient(circle at 86% 10%, rgba(30, 64, 120, 0.28), transparent 40%),
+        linear-gradient(180deg, #0b1426 0%, #070e1b 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 20px 16px calc(116px + env(safe-area-inset-bottom));
+    }
+
+    /* Brand Header */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-inline: 2px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #2dd4bf, #0f766e);
+      display: grid;
+      place-items: center;
+      color: #06211f;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: start;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Hero Summary Card */
+    .summary-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #163250 0%, #0e2239 52%, #0a2a33 100%);
+      border-radius: var(--radius-xl);
+      padding: 24px 22px 26px;
+      box-shadow: var(--shadow-hero);
+      margin-bottom: 20px;
+    }
+
+    .summary-card::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -60px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.28) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .summary-card::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -54px;
+      bottom: -86px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .summary-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .month-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .month-badge svg {
+      color: var(--teal-bright);
+    }
+
+    .count-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal-bright);
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: 999px;
+      padding: 4px 11px;
+      white-space: nowrap;
+    }
+
+    .count-pill:empty {
+      display: none;
+    }
+
+    .total-block {
+      position: relative;
+    }
+
+    .total-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .total-amount {
+      font-size: clamp(2.5rem, 11vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: start;
+      display: inline-block;
+      text-shadow: 0 6px 24px rgba(45, 212, 191, 0.18);
+      transition: transform 0.2s ease;
+    }
+
+    .total-amount.bump {
+      transform: scale(1.04);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-inline: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .section-note {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Category Summary Card */
+    .category-summary {
+      margin-bottom: 22px;
+    }
+
+    .category-summary[hidden] {
+      display: none;
+    }
+
+    .category-summary-card {
+      background: linear-gradient(180deg, var(--surface) 0%, #0e1a2e 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .category-summary-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .category-summary-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .category-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .category-summary-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .category-summary-amount {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teal-bright);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+    }
+
+    .category-summary-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+
+    .category-summary-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0d9488 0%, #2dd4bf 100%);
+      box-shadow: 0 0 10px rgba(45, 212, 191, 0.35);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Expenses List Card */
+    .list-section {
+      margin-top: 4px;
+    }
+
+    .expense-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expense-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(180deg, var(--surface) 0%, #0f1b30 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .expense-item:hover {
+      border-color: rgba(45, 212, 191, 0.26);
+    }
+
+    .expense-item.new-entry {
+      animation: slideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.985);
+        border-color: rgba(45, 212, 191, 0.45);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        border-color: var(--border);
+      }
+    }
+
+    .expense-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(45, 212, 191, 0.18);
+      color: var(--teal-bright);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .expense-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .expense-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .expense-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .expense-category {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.13);
+      border: 1px solid rgba(45, 212, 191, 0.2);
+      color: var(--teal-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.5;
+    }
+
+    .expense-date {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .expense-amount {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .delete-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #647b99;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .delete-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .delete-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Loading & Status States */
+    .loading-state {
+      background: linear-gradient(180deg, var(--surface) 0%, #0d182b 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+
+    .loading-state[hidden] {
+      display: none;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(45, 212, 191, 0.22);
+      border-top-color: var(--teal-bright);
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .status-error {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: var(--danger);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .status-error[hidden] {
+      display: none;
+    }
+
+    .retry-btn {
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      border-radius: 9px;
+      background: rgba(248, 113, 113, 0.12);
+      color: #fecaca;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease;
+    }
+
+    .retry-btn:hover {
+      background: rgba(248, 113, 113, 0.22);
+    }
+
+    .retry-btn[hidden] {
+      display: none;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: linear-gradient(180deg, var(--surface) 0%, #0d182b 100%);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      color: var(--teal-bright);
+      display: grid;
+      place-items: center;
+    }
+
+    .empty-title {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* Fixed Floating Action Button */
+    .fab-wrap {
+      position: fixed;
+      inset-inline: 0;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      padding-inline: 16px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .fab-btn {
+      pointer-events: auto;
+      min-height: 54px;
+      padding: 0 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+      color: #041d1c;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-fab);
+      transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .fab-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(20, 184, 166, 0.5), 0 6px 14px rgba(2, 6, 23, 0.5);
+    }
+
+    .fab-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Modal Bottom Sheet Form */
+    .form-wrapper {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      background: rgba(3, 8, 18, 0.72);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .form-wrapper.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .form-inner {
+      width: 100%;
+      max-width: 520px;
+      transform: translateY(28px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .form-wrapper.open .form-inner {
+      transform: translateY(0);
+    }
+
+    .expense-form {
+      background: linear-gradient(180deg, #14243e 0%, #0d192d 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+      padding: 14px 20px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: 0 -18px 48px rgba(2, 6, 23, 0.65);
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-input);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field select {
+      cursor: pointer;
+    }
+
+    .field select option {
+      background: #0e1b30;
+      color: var(--ink);
+    }
+
+    .field input[dir="ltr"] {
+      text-align: right;
+    }
+
+    .field input::placeholder {
+      color: #5b7190;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      background: #091324;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-ring);
+    }
+
+    .field input.invalid,
+    .field select.invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+    }
+
+    .form-error {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      margin-top: 12px;
+    }
+
+    .form-error[hidden] {
+      display: none;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-submit {
+      flex: 1;
+      min-height: 48px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+      color: #041d1c;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.28);
+      transition: filter 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-submit:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-submit:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      padding-inline: 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--ink);
+    }
+
+    .fab-btn:focus-visible,
+    .btn-submit:focus-visible,
+    .btn-secondary:focus-visible,
+    .delete-btn:focus-visible,
+    .toast-btn:focus-visible {
+      outline: 3px solid var(--teal-ring);
+      outline-offset: 2px;
+    }
+
+    /* Undo Toast */
+    .toast {
+      position: fixed;
+      inset-inline: 16px;
+      bottom: max(86px, calc(env(safe-area-inset-bottom) + 82px));
+      max-width: 420px;
+      margin: 0 auto;
+      background: #172b48;
+      border: 1px solid rgba(45, 212, 191, 0.26);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.62);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .toast-btn {
+      border: none;
+      border-radius: 9px;
+      background: rgba(45, 212, 191, 0.16);
+      color: var(--teal-bright);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .toast-btn:hover {
+      background: rgba(45, 212, 191, 0.26);
+    }
+
+    /* Larger Screens */
+    @media (min-width: 520px) {
+      .app {
+        padding: 36px 20px 124px;
+      }
+
+      .summary-card {
+        padding: 28px 28px 30px;
+      }
+
+      .form-wrapper {
+        align-items: center;
+        padding: 20px;
+      }
+
+      .form-inner {
+        transform: scale(0.96) translateY(10px);
+      }
+
+      .form-wrapper.open .form-inner {
+        transform: scale(1) translateY(0);
+      }
+
+      .expense-form {
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 24px 64px rgba(2, 6, 23, 0.72);
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+
+      .form-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+
+      .field-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="brand-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17l5-5 4 4 7-8" />
+            <path d="M15 8h5v5" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GrowTech</span>
+          <span class="brand-sub">مصاريفك الشهرية</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="summary-card" aria-label="ملخص الشهر الحالي">
+      <div class="summary-top">
+        <div class="month-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span id="current-month">—</span>
+        </div>
+        <span id="expense-count" class="count-pill"></span>
+      </div>
+
+      <div class="total-block">
+        <div class="total-label">إجمالي مصاريف الشهر</div>
+        <div id="total-amount" class="total-amount" aria-live="polite">0</div>
+      </div>
+    </section>
+
+    <section id="category-summary" class="category-summary" aria-label="ملخص التصنيفات" hidden>
+      <div class="section-header">
+        <h2 class="section-title">حسب التصنيف</h2>
+        <span class="section-note">الأعلى أولاً</span>
+      </div>
+      <div class="category-summary-card">
+        <ul id="category-summary-list" class="category-summary-list"></ul>
+      </div>
+    </section>
+
+    <section class="list-section" aria-label="قائمة المصاريف">
+      <div class="section-header">
+        <h2 class="section-title">المصاريف</h2>
+        <span class="section-note">الأحدث أولاً</span>
+      </div>
+
+      <div id="status-error" class="status-error" role="alert" hidden>
+        <span id="status-error-text"></span>
+        <button id="retry-btn" class="retry-btn" type="button" hidden>حاول تاني</button>
+      </div>
+
+      <div id="loading-state" class="loading-state" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>جاري تحميل المصاريف...</span>
+      </div>
+
+      <ul id="expense-list" class="expense-list"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" />
+            <path d="M16 3H8L4 7h16l-4-4z" />
+            <circle cx="16" cy="14" r="1.2" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <p class="empty-title">مفيش مصاريف متسجلة الشهر ده</p>
+        <p class="empty-desc">اضغط على «+ مصروف جديد» عشان تضيف أول مصروف.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="fab-wrap">
+    <button
+      id="toggle-form-btn"
+      class="fab-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="form-wrapper"
+    >
+      <span id="toggle-form-label">+ مصروف جديد</span>
+    </button>
+  </div>
+
+  <div id="form-wrapper" class="form-wrapper" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="form-inner">
+      <form id="expense-form" class="expense-form" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 id="sheet-title" class="sheet-title">إضافة مصروف جديد</h2>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="item-name">اسم الحاجة</label>
+            <input
+              id="item-name"
+              name="itemName"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              placeholder="مثلاً: قهوة، مواصلات، اشتراك..."
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="item-amount">المبلغ</label>
+            <input
+              id="item-amount"
+              name="itemAmount"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="0"
+              dir="ltr"
+              required
+            >
+          </div>
+
+          <div class="field field-full">
+            <label for="item-category">التصنيف</label>
+            <select id="item-category" name="itemCategory" required>
+              <option value="أكل">أكل</option>
+              <option value="مواصلات">مواصلات</option>
+              <option value="فواتير">فواتير</option>
+              <option value="ترفيه">ترفيه</option>
+              <option value="تاني">تاني</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="form-error" class="form-error" role="alert" hidden></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">حفظ المصروف</button>
+          <button id="cancel-form-btn" type="button" class="btn-secondary">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-text" class="toast-text"></span>
+    <button id="undo-btn" class="toast-btn" type="button">تراجع</button>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://gxghzonsrlyalapwhsni.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XXCGFrFu7ZwfZfsRJ1ujFQ_efiRNPw-";
+    const TABLE_NAME = "expenses";
+    const SELECT_COLUMNS = "id, name, amount, category, spent_at, created_at";
+    const CATEGORIES = ["أكل", "مواصلات", "فواتير", "ترفيه", "تاني"];
+
+    const currentMonthEl = document.getElementById("current-month");
+    const expenseCountEl = document.getElementById("expense-count");
+    const totalAmountEl = document.getElementById("total-amount");
+    const toggleFormBtn = document.getElementById("toggle-form-btn");
+    const formWrapper = document.getElementById("form-wrapper");
+    const expenseForm = document.getElementById("expense-form");
+    const itemNameInput = document.getElementById("item-name");
+    const itemAmountInput = document.getElementById("item-amount");
+    const itemCategorySelect = document.getElementById("item-category");
+    const formErrorEl = document.getElementById("form-error");
+    const submitFormBtn = expenseForm.querySelector('button[type="submit"]');
+    const cancelFormBtn = document.getElementById("cancel-form-btn");
+    const categorySummaryEl = document.getElementById("category-summary");
+    const categorySummaryListEl = document.getElementById("category-summary-list");
+    const statusErrorEl = document.getElementById("status-error");
+    const statusErrorTextEl = document.getElementById("status-error-text");
+    const retryBtn = document.getElementById("retry-btn");
+    const loadingStateEl = document.getElementById("loading-state");
+    const expenseListEl = document.getElementById("expense-list");
+    const emptyStateEl = document.getElementById("empty-state");
+    const toastEl = document.getElementById("toast");
+    const toastTextEl = document.getElementById("toast-text");
+    const undoBtn = document.getElementById("undo-btn");
+
+    const monthFormatter = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+      month: "long",
+      year: "numeric"
+    });
+
+    const dateFormatter = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+      day: "numeric",
+      month: "short"
+    });
+
+    const dateTimeFormatter = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit"
+    });
+
+    const numberFormatter = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    });
+
+    const keyValidationError = getConfigError(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const supabase = keyValidationError
+      ? null
+      : createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    let expenses = [];
+    let isLoading = true;
+    let isSaving = false;
+    let deletingIds = new Set();
+    let lastAddedId = null;
+    let lastDeleted = null;
+    let toastTimer = null;
+
+    function getConfigError(url, key) {
+      if (!url || !/^https?:\/\//.test(url) || url.indexOf("PASTE_PROJECT_URL_HERE") !== -1) {
+        return "ضيف رابط المشروع (Project URL) الصحيح داخل ملف index.html الأول.";
+      }
+      if (!key || key.indexOf("PASTE_PUBLISHABLE_KEY_HERE") !== -1) {
+        return "ضيف مفتاح النشر (Publishable key) اللي بيبدأ بـ sb_publishable_ داخل ملف index.html الأول.";
+      }
+      if (key.startsWith("sb_secret_")) {
+        return "المفتاح ده سري (sb_secret_) ومينفعش يتحط في المتصفح. استخدم المفتاح العام (sb_publishable_).";
+      }
+      return "";
+    }
+
+    function getMonthKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      return y + "-" + m;
+    }
+
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + d;
+    }
+
+    function getItemMonthKey(item) {
+      if (item.spentAt && /^\d{4}-\d{2}/.test(item.spentAt)) {
+        return item.spentAt.slice(0, 7);
+      }
+      const d = new Date(item.createdAt);
+      return Number.isNaN(d.getTime()) ? "" : getMonthKey(d);
+    }
+
+    function mapRow(row) {
+      if (!row || !row.id) return null;
+      const amount = Number(row.amount);
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+      const createdAt = typeof row.created_at === "string" ? row.created_at : new Date().toISOString();
+      const spentAt = typeof row.spent_at === "string" && /^\d{4}-\d{2}-\d{2}/.test(row.spent_at)
+        ? row.spent_at.slice(0, 10)
+        : createdAt.slice(0, 10);
+      const name = typeof row.name === "string" ? row.name.trim() : "";
+      if (!name) return null;
+      return {
+        id: String(row.id),
+        name: name,
+        amount: Math.round(amount * 100) / 100,
+        category: typeof row.category === "string" ? row.category.trim() : "",
+        spentAt: spentAt,
+        createdAt: createdAt
+      };
+    }
+
+    function sortExpenses(list) {
+      return list.slice().sort(function (a, b) {
+        if (b.spentAt !== a.spentAt) {
+          return b.spentAt.localeCompare(a.spentAt);
+        }
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      });
+    }
+
+    function normalizeDigits(raw) {
+      const arabicIndic = "٠١٢٣٤٥٦٧٨٩";
+      const easternArabic = "۰۱۲۳۴۵۶۷۸۹";
+      return String(raw || "")
+        .replace(/[٠-٩]/g, function (d) { return arabicIndic.indexOf(d); })
+        .replace(/[۰-۹]/g, function (d) { return easternArabic.indexOf(d); })
+        .replace(/٬/g, "")
+        .replace(/,/g, "")
+        .replace(/٫/g, ".")
+        .trim();
+    }
+
+    function parseAmount(raw) {
+      const cleaned = normalizeDigits(raw);
+      if (!/^\d+(\.\d{1,2})?$/.test(cleaned)) {
+        return NaN;
+      }
+      const value = Number(cleaned);
+      if (!Number.isFinite(value) || value <= 0) {
+        return NaN;
+      }
+      return Math.round(value * 100) / 100;
+    }
+
+    function formatAmount(value) {
+      return numberFormatter.format(Math.round(value * 100) / 100);
+    }
+
+    function formatCount(count) {
+      if (count === 0) return "";
+      if (count === 1) return "مصروف واحد";
+      if (count === 2) return "مصروفين";
+      if (count >= 3 && count <= 10) return count + " مصاريف";
+      return count + " مصروف";
+    }
+
+    function formatEntryDate(item) {
+      if (item.spentAt && item.createdAt) {
+        const createdDate = item.createdAt.slice(0, 10);
+        if (item.spentAt === createdDate) {
+          const d = new Date(item.createdAt);
+          if (!Number.isNaN(d.getTime())) {
+            return dateTimeFormatter.format(d);
+          }
+        }
+      }
+      if (item.spentAt && /^\d{4}-\d{2}-\d{2}$/.test(item.spentAt)) {
+        const parts = item.spentAt.split("-").map(Number);
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (!Number.isNaN(d.getTime())) {
+          return dateFormatter.format(d);
+        }
+      }
+      const d = new Date(item.createdAt);
+      if (Number.isNaN(d.getTime())) return "";
+      return dateTimeFormatter.format(d);
+    }
+
+    function setLoading(loading) {
+      isLoading = loading;
+      loadingStateEl.hidden = !loading;
+      if (loading) {
+        emptyStateEl.hidden = true;
+      }
+    }
+
+    function showStatusError(message, showRetry) {
+      statusErrorTextEl.textContent = message;
+      statusErrorEl.hidden = false;
+      retryBtn.hidden = !showRetry;
+    }
+
+    function clearStatusError() {
+      statusErrorTextEl.textContent = "";
+      statusErrorEl.hidden = true;
+      retryBtn.hidden = true;
+    }
+
+    function setFormOpen(open) {
+      formWrapper.classList.toggle("open", open);
+      formWrapper.setAttribute("aria-hidden", String(!open));
+      formWrapper.inert = !open;
+      toggleFormBtn.setAttribute("aria-expanded", String(open));
+      const tabIndex = open ? 0 : -1;
+      itemNameInput.tabIndex = tabIndex;
+      itemAmountInput.tabIndex = tabIndex;
+      itemCategorySelect.tabIndex = tabIndex;
+      submitFormBtn.tabIndex = tabIndex;
+      cancelFormBtn.tabIndex = tabIndex;
+      if (open) {
+        setTimeout(function () {
+          itemNameInput.focus();
+        }, 80);
+      } else {
+        clearError();
+        expenseForm.reset();
+      }
+    }
+
+    function setSaving(saving) {
+      isSaving = saving;
+      submitFormBtn.disabled = saving;
+      submitFormBtn.textContent = saving ? "جاري الحفظ..." : "حفظ المصروف";
+    }
+
+    function showError(message, field) {
+      formErrorEl.textContent = message;
+      formErrorEl.hidden = false;
+      itemNameInput.classList.remove("invalid");
+      itemAmountInput.classList.remove("invalid");
+      if (field) {
+        field.classList.add("invalid");
+        field.focus();
+      }
+    }
+
+    function clearError() {
+      formErrorEl.textContent = "";
+      formErrorEl.hidden = true;
+      itemNameInput.classList.remove("invalid");
+      itemAmountInput.classList.remove("invalid");
+    }
+
+    function showToast(message) {
+      toastTextEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 5000);
+    }
+
+    function hideToast() {
+      toastEl.classList.remove("show");
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+    }
+
+    function createSvgIcon(paths, size) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("width", String(size));
+      svg.setAttribute("height", String(size));
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+      paths.forEach(function (d) {
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+      });
+      return svg;
+    }
+
+    function bumpTotal() {
+      totalAmountEl.classList.remove("bump");
+      void totalAmountEl.offsetWidth;
+      totalAmountEl.classList.add("bump");
+      setTimeout(function () {
+        totalAmountEl.classList.remove("bump");
+      }, 200);
+    }
+
+    function renderCategorySummary(monthExpenses, totalCents) {
+      const totalsByCategory = Object.create(null);
+
+      monthExpenses.forEach(function (item) {
+        if (!item.category) return;
+        totalsByCategory[item.category] =
+          (totalsByCategory[item.category] || 0) + Math.round(item.amount * 100);
+      });
+
+      const sorted = Object.keys(totalsByCategory)
+        .map(function (category) {
+          return { category: category, cents: totalsByCategory[category] };
+        })
+        .sort(function (a, b) {
+          if (b.cents !== a.cents) return b.cents - a.cents;
+          const idxA = CATEGORIES.indexOf(a.category);
+          const idxB = CATEGORIES.indexOf(b.category);
+          const rankA = idxA === -1 ? CATEGORIES.length : idxA;
+          const rankB = idxB === -1 ? CATEGORIES.length : idxB;
+          return rankA - rankB;
+        });
+
+      categorySummaryListEl.textContent = "";
+
+      if (sorted.length === 0) {
+        categorySummaryEl.hidden = true;
+        return;
+      }
+
+      categorySummaryEl.hidden = false;
+
+      const fragment = document.createDocumentFragment();
+
+      sorted.forEach(function (entry) {
+        const li = document.createElement("li");
+        li.className = "category-summary-item";
+
+        const row = document.createElement("div");
+        row.className = "category-summary-row";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "category-summary-name";
+        nameEl.textContent = entry.category;
+
+        const amountEl = document.createElement("span");
+        amountEl.className = "category-summary-amount";
+        amountEl.textContent = formatAmount(entry.cents / 100);
+
+        row.appendChild(nameEl);
+        row.appendChild(amountEl);
+
+        const track = document.createElement("div");
+        track.className = "category-summary-track";
+        const fill = document.createElement("div");
+        fill.className = "category-summary-fill";
+        const pct = totalCents > 0 ? Math.min(100, (entry.cents / totalCents) * 100) : 0;
+        fill.style.width = pct.toFixed(1) + "%";
+        track.appendChild(fill);
+
+        li.appendChild(row);
+        li.appendChild(track);
+        fragment.appendChild(li);
+      });
+
+      categorySummaryListEl.appendChild(fragment);
+    }
+
+    function render(options) {
+      const shouldBump = options && options.bump === true;
+      const now = new Date();
+      const activeMonthKey = getMonthKey(now);
+
+      currentMonthEl.textContent = monthFormatter.format(now);
+
+      const monthExpenses = sortExpenses(
+        expenses.filter(function (item) {
+          return getItemMonthKey(item) === activeMonthKey;
+        })
+      );
+
+      const totalCents = monthExpenses.reduce(function (sum, item) {
+        return sum + Math.round(item.amount * 100);
+      }, 0);
+
+      totalAmountEl.textContent = formatAmount(totalCents / 100);
+      expenseCountEl.textContent = formatCount(monthExpenses.length);
+
+      if (shouldBump) {
+        bumpTotal();
+      }
+
+      renderCategorySummary(monthExpenses, totalCents);
+
+      expenseListEl.textContent = "";
+
+      if (isLoading) {
+        emptyStateEl.hidden = true;
+        return;
+      }
+
+      if (monthExpenses.length === 0) {
+        emptyStateEl.hidden = false;
+        return;
+      }
+
+      emptyStateEl.hidden = true;
+
+      const fragment = document.createDocumentFragment();
+
+      monthExpenses.forEach(function (item) {
+        const li = document.createElement("li");
+        li.className = "expense-item";
+        if (item.id === lastAddedId) {
+          li.classList.add("new-entry");
+        }
+
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "expense-icon";
+        iconWrap.appendChild(
+          createSvgIcon([
+            "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z",
+            "M8 10h8",
+            "M8 14h5"
+          ], 17)
+        );
+
+        const meta = document.createElement("div");
+        meta.className = "expense-meta";
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "expense-title-row";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "expense-name";
+        nameEl.textContent = item.name;
+        titleRow.appendChild(nameEl);
+
+        if (item.category) {
+          const categoryEl = document.createElement("span");
+          categoryEl.className = "expense-category";
+          categoryEl.textContent = item.category;
+          titleRow.appendChild(categoryEl);
+        }
+
+        const dateEl = document.createElement("div");
+        dateEl.className = "expense-date";
+        dateEl.textContent = formatEntryDate(item);
+
+        meta.appendChild(titleRow);
+        meta.appendChild(dateEl);
+
+        const amountEl = document.createElement("div");
+        amountEl.className = "expense-amount";
+        amountEl.textContent = formatAmount(item.amount);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.type = "button";
+        deleteBtn.disabled = deletingIds.has(item.id);
+        deleteBtn.setAttribute("aria-label", "حذف " + item.name);
+        deleteBtn.title = "حذف";
+        deleteBtn.appendChild(
+          createSvgIcon([
+            "M3 6h18",
+            "M8 6V4h8v2",
+            "M19 6l-1 14H6L5 6",
+            "M10 11v6",
+            "M14 11v6"
+          ], 15)
+        );
+        deleteBtn.addEventListener("click", function () {
+          deleteExpense(item.id);
+        });
+
+        li.appendChild(iconWrap);
+        li.appendChild(meta);
+        li.appendChild(amountEl);
+        li.appendChild(deleteBtn);
+        fragment.appendChild(li);
+      });
+
+      expenseListEl.appendChild(fragment);
+      lastAddedId = null;
+    }
+
+    async function fetchExpenses() {
+      if (!supabase) {
+        setLoading(false);
+        showStatusError(keyValidationError, false);
+        render();
+        return;
+      }
+
+      clearStatusError();
+      setLoading(true);
+      render();
+
+      try {
+        const { data, error } = await supabase
+          .from(TABLE_NAME)
+          .select(SELECT_COLUMNS)
+          .order("spent_at", { ascending: false })
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          throw error;
+        }
+
+        expenses = sortExpenses(
+          (Array.isArray(data) ? data : [])
+            .map(mapRow)
+            .filter(Boolean)
+        );
+      } catch (_err) {
+        showStatusError("حصلت مشكلة وإحنا بنحمّل المصاريف. اتأكد من النت وحاول تاني.", true);
+      } finally {
+        setLoading(false);
+        render();
+      }
+    }
+
+    async function addExpense(name, amount, category) {
+      if (!supabase) {
+        showError(keyValidationError);
+        return false;
+      }
+
+      setSaving(true);
+      clearStatusError();
+
+      try {
+        const { data, error } = await supabase
+          .from(TABLE_NAME)
+          .insert({
+            name: name,
+            amount: amount,
+            category: category,
+            spent_at: getTodayDateString()
+          })
+          .select(SELECT_COLUMNS)
+          .single();
+
+        if (error) {
+          throw error;
+        }
+
+        const entry = mapRow(data);
+        if (!entry) {
+          throw new Error("Invalid row returned");
+        }
+
+        expenses = sortExpenses(expenses.concat(entry));
+        lastAddedId = entry.id;
+        render({ bump: true });
+        return true;
+      } catch (_err) {
+        showError("معرفناش نحفظ المصروف دلوقتي. حاول تاني.");
+        return false;
+      } finally {
+        setSaving(false);
+      }
+    }
+
+    async function deleteExpense(id) {
+      if (!supabase || deletingIds.has(id)) return;
+
+      const index = expenses.findIndex(function (item) {
+        return item.id === id;
+      });
+      if (index === -1) return;
+
+      const target = expenses[index];
+      if (!confirm("متأكد إنك عايز تمسح «" + target.name + "»؟")) {
+        return;
+      }
+
+      deletingIds.add(id);
+      clearStatusError();
+      render();
+
+      try {
+        const { error } = await supabase
+          .from(TABLE_NAME)
+          .delete()
+          .eq("id", id);
+
+        if (error) {
+          throw error;
+        }
+
+        const currentIndex = expenses.findIndex(function (item) {
+          return item.id === id;
+        });
+        if (currentIndex !== -1) {
+          const removed = expenses.splice(currentIndex, 1)[0];
+          lastDeleted = removed;
+          showToast("اتمسح «" + removed.name + "»");
+        }
+        render({ bump: true });
+      } catch (_err) {
+        showStatusError("معرفناش نمسح المصروف دلوقتي. حاول تاني.", false);
+        render();
+      } finally {
+        deletingIds.delete(id);
+        render();
+      }
+    }
+
+    async function undoDelete() {
+      if (!supabase || !lastDeleted) return;
+
+      const itemToRestore = lastDeleted;
+      lastDeleted = null;
+      hideToast();
+      clearStatusError();
+
+      try {
+        const { data, error } = await supabase
+          .from(TABLE_NAME)
+          .insert({
+            id: itemToRestore.id,
+            name: itemToRestore.name,
+            amount: itemToRestore.amount,
+            category: itemToRestore.category || null,
+            spent_at: itemToRestore.spentAt
+          })
+          .select(SELECT_COLUMNS)
+          .single();
+
+        if (error) {
+          throw error;
+        }
+
+        const restored = mapRow(data);
+        if (restored) {
+          expenses = sortExpenses(expenses.concat(restored));
+          lastAddedId = restored.id;
+        }
+        render({ bump: true });
+      } catch (_err) {
+        showStatusError("معرفناش نرجّع المصروف دلوقتي. حاول تاني.", false);
+      }
+    }
+
+    toggleFormBtn.addEventListener("click", function () {
+      const isOpen = formWrapper.classList.contains("open");
+      setFormOpen(!isOpen);
+    });
+
+    cancelFormBtn.addEventListener("click", function () {
+      setFormOpen(false);
+      toggleFormBtn.focus();
+    });
+
+    formWrapper.addEventListener("click", function (event) {
+      if (event.target === formWrapper) {
+        setFormOpen(false);
+        toggleFormBtn.focus();
+      }
+    });
+
+    expenseForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (isSaving) return;
+      clearError();
+
+      const name = itemNameInput.value.trim();
+      const amount = parseAmount(itemAmountInput.value);
+      const category = CATEGORIES.indexOf(itemCategorySelect.value) !== -1
+        ? itemCategorySelect.value
+        : CATEGORIES[CATEGORIES.length - 1];
+
+      if (!name) {
+        showError("اكتب اسم الحاجة الأول.", itemNameInput);
+        return;
+      }
+
+      if (Number.isNaN(amount)) {
+        showError("اكتب مبلغ صحيح أكبر من صفر.", itemAmountInput);
+        return;
+      }
+
+      const saved = await addExpense(name, amount, category);
+      if (saved) {
+        setFormOpen(false);
+        toggleFormBtn.focus();
+      }
+    });
+
+    itemNameInput.addEventListener("input", function () {
+      itemNameInput.classList.remove("invalid");
+      if (!formErrorEl.hidden) clearError();
+    });
+
+    itemAmountInput.addEventListener("input", function () {
+      itemAmountInput.classList.remove("invalid");
+      if (!formErrorEl.hidden) clearError();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && formWrapper.classList.contains("open")) {
+        setFormOpen(false);
+        toggleFormBtn.focus();
+      }
+    });
+
+    retryBtn.addEventListener("click", fetchExpenses);
+    undoBtn.addEventListener("click", undoDelete);
+
+    setFormOpen(false);
+    fetchExpenses();
+  </script>
+</body>
+</html>
